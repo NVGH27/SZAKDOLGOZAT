@@ -134,8 +134,10 @@ def validate_data(df: pd.DataFrame) -> None:
     seeds = int(df["seeds"].iloc[0])
     compare = {"ABC", "SA_N50", "SA_N2000"}
     pls = {"ABC_pls0", "ABC_pls0.25", "ABC_pls0.5", "ABC_pls0.66"}
+    long_ = {"ABC", "ABC_pls0.66", "SA_N50"}
     observed = set(df["algorithm"])
-    algos = compare if observed <= compare else pls if observed <= pls else None
+    algos = (compare if observed <= compare else pls if observed <= pls
+             else long_ if observed == long_ else None)
     if algos is None:
         raise ValueError("Ismeretlen vagy kevert algoritmuskonfigurációk.")
     expected = {(f"{kind}-{n}" + (f"#{k}" if k > 1 else ""), a, seed)

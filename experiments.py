@@ -21,8 +21,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-import os
 import math
+import os
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import networkx as nx
@@ -33,8 +33,9 @@ from nrbc import abc_nr, bc_vector, reconstruction_report, sa_nr
 STUDIES = {
     "compare": ["ABC", "SA_N50", "SA_N2000"],
     "pls": ["ABC_pls0", "ABC_pls0.25", "ABC_pls0.5", "ABC_pls0.66"],
+    "long": ["ABC", "ABC_pls0.66", "SA_N50"],
 }
-DEFAULT_SIZES = {"compare": [20, 50], "pls": [20, 50, 100]}
+DEFAULT_SIZES = {"compare": [20, 50], "pls": [20, 50, 100], "long": [50]}
 ABC_DEFAULT_PLS = 0.25  # Az összehasonlításban használt lokális keresési arány.
 
 FIELDS = ["instance", "n", "m", "algorithm", "seed", "time_limit", "runtime",
@@ -94,21 +95,18 @@ def run_job(job: tuple) -> dict:
     params = algorithm_params(algo, n)
     run = abc_nr if algo.startswith("ABC") else sa_nr
     res = run(T, time_limit=time_limit, seed=seed, **params)
-
     rep = reconstruction_report(G, res.graph)
+    st = res.stats
     return {
         "instance": inst, "n": n, "m": len(edges), "algorithm": algo, "seed": seed,
-        "time_limit": time_limit, "runtime": res.stats.runtime, "eps": res.eps,
+        "time_limit": time_limit, "runtime": round(st.runtime, 2), "eps": res.eps,
         "TPR": rep["TPR"], "PPV": rep["PPV"], "OPI": rep["OPI"],
         "density_orig": rep["density_orig"], "density_rec": rep["density_rec"],
         "avg_deg_orig": rep["avg_deg_orig"], "avg_deg_rec": rep["avg_deg_rec"],
         "edges_rec": res.graph.number_of_edges(),
-        "evaluations": res.stats.evaluations,
-        "iterations": res.stats.iterations,
-        "operator_calls": res.stats.operator_calls,
-        "local_search_steps": res.stats.local_search_steps,
-        "cooling_levels": res.stats.cooling_levels,
-        "final_temperature": res.stats.final_temperature,
+        "evaluations": st.evaluations, "iterations": st.iterations,
+        "operator_calls": st.operator_calls, "local_search_steps": st.local_search_steps,
+        "cooling_levels": st.cooling_levels, "final_temperature": st.final_temperature,
         **params,
     }
 

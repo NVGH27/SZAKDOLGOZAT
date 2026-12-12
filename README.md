@@ -56,7 +56,7 @@ Az eredmények kiértékelése:
 
 ```bash
 python summarize.py results_v2/compare.csv
-python plot_thesis.py results_v2/compare.csv results_v2/compare_eps_grouped.png
+python plot_thesis.py results_v2/compare.csv compare_eps_grouped.png
 ```
 
 ### Hosszabb időkeretű összehasonlítás
@@ -66,6 +66,15 @@ Kiegészítő vizsgálat az 50 csúcsos gráfokon, 60 másodperces időkerettel.
 ```bash
 python experiments.py compare --time 60 --seeds 5 --sizes 50 --graphs 3 --jobs 3 --out results_60s
 python summarize.py results_60s/compare.csv
+```
+
+### A cikk időkeretével végzett vizsgálat (900 másodperc)
+
+Kiegészítő vizsgálat az 50 csúcsos gráfokon az eredeti tanulmány 900 másodperces időkeretével. A vizsgálatban az ABC-NR két `p_ls` értékkel (0,25 és 0,66), valamint az SA `N_sa = 50` beállítással szerepel, gráfonként 3 seeddel, összesen 81 futással. Az SA `N_sa = 2000` változata az időigény miatt nem szerepel. A futás hosszú: három párhuzamos folyamattal a becsült idő körülbelül 6,75 óra. A `run_all.sh` ezt a mérést nem indítja.
+
+```bash
+python experiments.py long --time 900 --seeds 3 --sizes 50 --graphs 3 --jobs 3 --out results_900s
+python summarize.py results_900s/long.csv
 ```
 
 ### A lokális keresés vizsgálata
@@ -96,6 +105,7 @@ A megszakított kísérletek az eredeti parancs ismételt futtatásával folytat
 | `results_v2/` | A fő kísérletsorozat eredményei 10 másodperces időkerettel |
 | `results_60s/` | Az 50 csúcsos gráfokon végzett kiegészítő összehasonlítás 60 másodperces időkerettel |
 | `results_pls/` | A lokális keresés időarányának vizsgálata |
+| `results_900s/` | A 900 másodperces vizsgálat eredményei az 50 csúcsos gráfokon |
 
 A nyers mérési CSV-fájlok minden sora egy futás eredményét tartalmazza. A rekonstrukciós mérőszámok mellett a mérési beállítások és a futási statisztikák is rögzítésre kerülnek.
 
