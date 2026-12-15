@@ -1,6 +1,6 @@
 """Hálózat-rekonstrukció közöttiségi centralitás alapján (NR-BC).
 
-Az ABC-NR és a szimulált lehűtés egyszerűsített megvalósítása
+Az ABC-NR és a szimulált hűtés egyszerűsített megvalósítása
 Lozano és Rodríguez (2021) tanulmánya alapján. A dinamikus BC-frissítés
 helyett a centralitási értékek teljes újraszámítása történik Brandes
 algoritmusával. A csúcsok számozása 0-tól n-1-ig terjed.
@@ -252,14 +252,14 @@ def abc_nr(
     return Result(best_graph, best_eps, history, stats)
 
 
-# Szimulált lehűtés (SA)
+# Szimulált hűtés (SA)
 
 def sa_nr(
     T: np.ndarray, temp0: float = 1.0, temp_min: float = 1e-6,
     alpha: float = 0.9, n_sa: int = 2000, time_limit: float = 60.0,
     seed: int = 0, verbose: bool = False,
 ) -> Result:
-    """Szimulált lehűtés az NR-BC probléma megoldására.
+    """Szimulált hűtés az NR-BC probléma megoldására.
 
     A megvalósítás a tanulmány 4. ábráján bemutatott algoritmusra épül.
 
